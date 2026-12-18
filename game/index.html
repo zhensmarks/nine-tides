@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nine Tides — a duel of salt and storm</title>
+<link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+<canvas id="sea" width="1280" height="800" aria-hidden="true"></canvas>
+
+<main id="app">
+
+  <section id="screen-title" class="screen title-screen">
+    <div class="title-shell">
+      <div class="kicker">a lighthouse duel in three parts</div>
+      <h1>NINE <span>TIDES</span></h1>
+      <p class="tagline">Thirty-six cards, four suits, two hulls.
+        Take tricks, follow the tide, and put the rival ship under the water.</p>
+      <div class="title-fan" id="title-fan"><!-- cards drawn by view.js --></div>
+      <button id="start-button" class="primary">SET SAIL <span class="key">ENTER</span></button>
+      <ul class="rules-strip">
+        <li><b>Higher card takes the trick.</b> The loser's hull takes the difference.</li>
+        <li><b>The tide is trump.</b> A card of the tide suit adds +3, and the tide turns every three tricks.</li>
+        <li><b>Both holds run dry</b> and the fuller hull takes the duel.</li>
+      </ul>
+      <p class="hint">Click a card or press <span class="key">1</span>–<span class="key">5</span> to play it.
+        <span class="key">ENTER</span> confirms. <span class="key">ESC</span> returns to the title.</p>
+    </div>
+  </section>
+
+  <section id="screen-table" class="screen table-screen hidden">
+    <header class="hud">
+      <div class="hud-plate rival-plate">
+        <div class="hud-name">RIVAL — <span id="rival-name">The Ketch</span></div>
+        <div class="hull-track"><div class="hull-fill rival" id="rival-hull-fill"></div></div>
+        <div class="hull-read"><span id="rival-hull">20</span><span class="hull-max">/ 20 HULL</span></div>
+      </div>
+
+      <div class="hud-center">
+        <div class="trick-count">TRICK <span id="trick-number">1</span></div>
+        <div class="tide-banner">
+          <span class="tide-label">TIDE</span>
+          <span class="tide-suit" id="tide-suit">—</span>
+          <span class="tide-turns" id="tide-turns">turns in 3</span>
+        </div>
+      </div>
+
+      <div class="hud-plate player-plate">
+        <div class="hud-name">YOU — <span id="player-name">The Sloop</span></div>
+        <div class="hull-track"><div class="hull-fill player" id="player-hull-fill"></div></div>
+        <div class="hull-read"><span id="player-hull">20</span><span class="hull-max">/ 20 HULL</span></div>
+      </div>
+    </header>
+
+    <div class="table-body">
+      <div class="rival-side">
+        <div class="side-label">RIVAL HAND <span id="rival-count" class="count">5</span></div>
+        <div class="hand rival-hand" id="rival-hand"></div>
+      </div>
+
+      <div class="felt">
+        <div class="boat rival-boat" id="rival-boat">KETCH</div>
+        <div class="play-row">
+          <div class="slot" id="slot-rival"><span class="slot-tag">THEIR PLAY</span></div>
+          <div class="versus-stack">
+            <span class="versus-label" id="versus-label"></span>
+            <div class="versus" id="versus">VS</div>
+          </div>
+          <div class="slot" id="slot-player"><span class="slot-tag">YOUR PLAY</span></div>
+        </div>
+        <div class="verdict" id="verdict">Choose a card to open the trick.</div>
+        <div class="felt-score">TRICKS TAKEN <b id="tricks-player">0</b><span class="dash">—</span><b id="tricks-rival">0</b></div>
+        <div class="boat player-boat" id="player-boat">SLOOP</div>
+      </div>
+
+      <aside class="log-panel">
+        <div class="side-label">SHIP'S LOG</div>
+        <ol class="ship-log" id="ship-log"></ol>
+        <div class="deck-read">DECK <span id="deck-count">26</span></div>
+      </aside>
+    </div>
+
+    <div class="player-side">
+      <div class="side-label">YOUR HAND <span class="count" id="player-count">5</span></div>
+      <div class="hand player-hand" id="player-hand"></div>
+    </div>
+
+    <footer class="controls">
+      <button id="abandon-button" class="ghost">ABANDON <span class="key">ESC</span></button>
+      <div class="prompt" id="prompt">Your move.</div>
+    </footer>
+  </section>
+
+  <section id="screen-result" class="screen result-screen hidden">
+    <div class="result-shell">
+      <div class="result-word" id="result-word">VICTORY</div>
+      <div class="result-sub" id="result-sub">The rival hull split at the waterline.</div>
+      <div class="result-stats" id="result-stats"></div>
+      <button id="again-button" class="primary">SAIL AGAIN <span class="key">ENTER</span></button>
+    </div>
+  </section>
+
+</main>
+
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
